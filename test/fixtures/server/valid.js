@@ -9,6 +9,14 @@
 	// Valid: prefer-const
 	const a = 4;
 
+	// Valid: prefer-const
+	// Valid: no-use-before-define
+	let interval;
+	const intervalFn = () => {
+		clearInterval( interval );
+	};
+	interval = setInterval( intervalFn, 100 );
+
 	// Valid: arrow-parens
 	// Valid: arrow-spacing
 	// Valid: prefer-arrow-callback
