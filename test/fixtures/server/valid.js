@@ -34,6 +34,7 @@
 	} else {
 		b--;
 	}
+	global.b = b;
 
 	// Valid: template-curly-spacing
 	global.template = `${ global.foo }`;

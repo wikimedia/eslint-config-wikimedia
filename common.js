@@ -171,6 +171,7 @@ module.exports = defineConfig(
 			'no-throw-literal': 'error',
 			'no-trailing-spaces': 'error',
 			'no-undef-init': 'error',
+			'no-unassigned-vars': 'error',
 			'no-underscore-dangle': 'error',
 			'no-unmodified-loop-condition': 'error',
 			'no-unneeded-ternary': [
@@ -188,6 +189,7 @@ module.exports = defineConfig(
 				}
 			],
 			'no-use-before-define': [ 'error', 'nofunc' ],
+			'no-useless-assignment': 'error',
 			'no-useless-call': 'error',
 			'no-useless-concat': 'error',
 			'no-void': 'error',
@@ -197,6 +199,8 @@ module.exports = defineConfig(
 			'operator-linebreak': [ 'error', 'after' ],
 			'prefer-numeric-literals': 'error',
 			'prefer-regex-literals': 'error',
+			// Needs ES2022 Error "cause". Enabled in language/rules-es2022.
+			'preserve-caught-error': 'off',
 			'quote-props': [ 'error', 'as-needed' ],
 			quotes: [
 				'error',
