@@ -1,5 +1,5 @@
 ( function () {
-	let APP;
+	const APP = {};
 
 	// Valid: settings.jsdoc.tagNamePreference
 	/**

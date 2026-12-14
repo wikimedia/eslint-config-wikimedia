@@ -51,11 +51,11 @@ var APP;
 		var name = 'foo'
 			// eslint-disable-next-line operator-linebreak
 			+ 'bar',
-			// eslint-disable-next-line key-spacing
+			// eslint-disable-next-line key-spacing, no-useless-assignment
 			bar = { a : 1 }
-			// eslint-disable-next-line camelcase, comma-style
+			// eslint-disable-next-line camelcase, comma-style, no-unassigned-vars
 			, camel_case,
-			// eslint-disable-next-line comma-spacing
+			// eslint-disable-next-line comma-spacing, no-unassigned-vars
 			quux ,whee;
 
 		// eslint-disable-next-line array-bracket-spacing, comma-dangle
@@ -84,7 +84,7 @@ var APP;
 		if ( bar ) return i.
 			prop;
 
-		// eslint-disable-next-line no-tabs
+		// eslint-disable-next-line no-tabs, no-useless-assignment
 		name = options.bar ? upHere( id ) : id; //	Wow!
 
 		// eslint-disable-next-line no-constant-binary-expression
@@ -144,11 +144,11 @@ var APP;
 		// eslint-disable-next-line no-unused-expressions, no-sequences, func-call-spacing
 		bar, named ();
 
-		// eslint-disable-next-line no-array-constructor, new-parens
+		// eslint-disable-next-line no-array-constructor, new-parens, no-useless-assignment
 		bar = new Array;
-		// eslint-disable-next-line no-new-func, quotes
+		// eslint-disable-next-line no-new-func, quotes, no-useless-assignment
 		bar = new Function( 'a', "return " + name + ";" );
-		// eslint-disable-next-line no-new-object
+		// eslint-disable-next-line no-new-object, no-useless-assignment
 		bar = new Object();
 		// eslint-disable-next-line no-new-wrappers
 		bar = new String( 'events' );
@@ -161,11 +161,11 @@ var APP;
 
 		// eslint-disable-next-line no-with
 		with ( bar ) {
-			// eslint-disable-next-line no-void
+			// eslint-disable-next-line no-void, no-useless-assignment
 			bar = void 0;
-			// eslint-disable-next-line no-proto
+			// eslint-disable-next-line no-proto, no-useless-assignment
 			bar = APP.Example.__proto__;
-			// eslint-disable-next-line no-self-compare, eqeqeq
+			// eslint-disable-next-line no-self-compare, eqeqeq, no-useless-assignment
 			bar = name == name;
 		}
 
@@ -189,6 +189,16 @@ var APP;
 			var undefined = a;
 			return undefined;
 		}
+
+		// eslint-disable-next-line no-unassigned-vars
+		var neverAssigned;
+		upHere( neverAssigned );
+
+		var overwritten;
+		// eslint-disable-next-line no-useless-assignment
+		overwritten = 2;
+		overwritten = 3;
+		upHere( overwritten );
 
 		// eslint-disable-next-line no-useless-call
 		bar = restrict.call( null ) + undef();
