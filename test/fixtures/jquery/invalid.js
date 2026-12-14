@@ -1,5 +1,6 @@
 /* eslint-disable no-unused-expressions */
 ( function () {
+	// eslint-disable-next-line no-unassigned-vars
 	let $div, $x;
 
 	function f() {}

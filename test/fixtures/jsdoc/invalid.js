@@ -18,7 +18,7 @@
 	 * @property {Function} APP
 	 * @property {Function} APP
 	 */
-	let APP;
+	const APP = {};
 	/* eslint-enable jsdoc/check-property-names, jsdoc/no-blank-block-descriptions */
 
 	/* eslint-disable jsdoc/no-blank-blocks */

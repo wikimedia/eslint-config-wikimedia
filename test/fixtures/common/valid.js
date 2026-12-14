@@ -7,7 +7,7 @@
 // Valid: semi-style
 // Valid: unicode-bom
 ( function ( global ) {
-	var APP;
+	var APP = {};
 
 	// Valid: spaced-comment
 	// Example
@@ -89,12 +89,14 @@
 		inline = function ( items ) {
 			return items.slice();
 		};
+		upHere( inline );
 
 		inline = function ( items ) {
 			items = items.slice();
 			items.pop();
 			return items;
 		};
+		upHere( inline );
 
 		inline = function named( items ) {
 			try {
@@ -112,6 +114,13 @@
 			bar,
 			inline()
 		];
+
+		// Off: preserve-caught-error
+		try {
+			upHere();
+		} catch ( e ) {
+			throw new Error( 'Failed' );
+		}
 
 		// Valid: array-callback-return
 		[].map( function ( x ) {
@@ -169,7 +178,7 @@
 		}
 
 		do {
-			j = i++;
+			j += i++;
 			APP.fall( --j );
 		} while ( i < 5 );
 

@@ -1,5 +1,5 @@
 ( function () {
-	let bar = 'bar1';
+	const bar = 'bar1';
 
 	// Global: OO
 	OO.ui.alert( 'hello' );
@@ -32,8 +32,8 @@
 	[].forEach();
 
 	// Valid: mediawiki/no-unlabeled-buttonwidget
-	bar = new OO.ui.ButtonWidget( { icon: 'edit', label: 'Accessible label', invisibleLabel: true } );
-	bar = new OO.ui.IconWidget( { icon: 'edit' } );
+	document.body.appendChild( new OO.ui.ButtonWidget( { icon: 'edit', label: 'Accessible label', invisibleLabel: true } ).$element[ 0 ] );
+	document.body.appendChild( new OO.ui.IconWidget( { icon: 'edit' } ).$element[ 0 ] );
 }() );
 
 // Global: module
