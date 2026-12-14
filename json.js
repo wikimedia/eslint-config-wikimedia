@@ -14,9 +14,20 @@ const parser = jsonEs.meta && jsonEs.meta.name ? jsonEs : {
 	parseForESLint: jsonEs.parseForESLint
 };
 
+// eslint-plugin-json-es calls context.getSourceCode(), which ESLint 10 removes.
+const plugin = {
+	...jsonEs,
+	rules: Object.fromEntries( Object.entries( jsonEs.rules ).map( ( [ name, rule ] ) => [ name, {
+		...rule,
+		create: ( context ) => rule.create( Object.create( context, {
+			getSourceCode: { value: () => context.sourceCode }
+		} ) )
+	} ] ) )
+};
+
 module.exports = defineConfig( {
 	name: 'wikimedia/json',
-	extends: [ legacyPluginConfig( 'json-es', jsonEs, 'recommended' ) ],
+	extends: [ legacyPluginConfig( 'json-es', plugin, 'recommended' ) ],
 	languageOptions: {
 		parser,
 		ecmaVersion: 2019
