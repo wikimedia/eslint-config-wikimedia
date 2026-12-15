@@ -75,10 +75,11 @@
 		"eslint-plugin-qunit": "^8.2.6",
 		"eslint-plugin-security": "^4.0.0",
 		"eslint-plugin-unicorn": "^65.0.1",
-		"eslint-plugin-vue": "^9.33.0",
+		"eslint-plugin-vue": "^10.13.0",
 		"eslint-plugin-wdio": "9.33.1",
 		"eslint-plugin-yml": "^3.10.0",
-		"globals": "^17.14.0"
+		"globals": "^17.14.0",
+		"vue-eslint-parser": "^10.5.1"
 	},
 	"devDependencies": {
 		"escape-string-regexp": "^4.0.0",
