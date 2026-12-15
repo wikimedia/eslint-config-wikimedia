@@ -10,7 +10,7 @@ module.exports = defineConfig( {
 		require( './wrappers' )
 	],
 	rules: {
-		'vue/component-tags-order': [
+		'vue/block-order': [
 			'error',
 			{
 				order: [ 'template', 'script', 'style' ]
@@ -29,7 +29,6 @@ module.exports = defineConfig( {
 		'vue/no-deprecated-scope-attribute': 'error',
 		'vue/no-deprecated-slot-attribute': 'error',
 		'vue/no-duplicate-attr-inheritance': 'error',
-		'vue/no-invalid-model-keys': 'error',
 		'vue/no-multiple-objects-in-class': 'error',
 		'vue/no-reserved-component-names': [
 			'error',
@@ -100,7 +99,6 @@ module.exports = defineConfig( {
 			}
 		],
 		'vue/padding-line-between-blocks': [ 'error', 'always' ],
-		'vue/v-on-function-call': 'error',
 		'vue/component-name-in-template-casing': [ 'error', 'PascalCase' ],
 		'vue/no-child-content': 'error',
 		'vue/no-expose-after-await': 'error',

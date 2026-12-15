@@ -1,6 +1,6 @@
 <template>
 	<div x="y">
-		<!-- Valid: vue/component-tags-order -->
+		<!-- Valid: vue/block-order -->
 		<!-- Valid: vue/html-indent -->
 		<!-- Valid: vue/max-attributes-per-line -->
 		<!-- Valid: vue/html-self-closing -->
@@ -11,7 +11,6 @@
 			c="d"
 			e="f"
 		/>
-		<!-- Valid: vue/v-on-function-call -->
 		<a @click="foo">Click me</a>
 		<!-- Valid: vue/component-name-in-template-casing -->
 		<!-- Valid: vue/no-v-text-v-html-on-component -->
