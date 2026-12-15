@@ -23,6 +23,19 @@ var APP;
 	// eslint-disable-next-line unicorn/prefer-string-slice
 	upHere.substring( 0, 3 );
 
+	APP.accessor = {
+		get value() {
+			// eslint-disable-next-line unicorn/no-accessor-recursion
+			return this.value;
+		}
+	};
+
+	// eslint-disable-next-line unicorn/no-array-fill-with-reference-type
+	APP.grid = new Array( 3 ).fill( [] );
+
+	// eslint-disable-next-line unicorn/no-duplicate-set-values
+	APP.set = new Set( [ 'a', 'a' ] );
+
 	// eslint-disable-next-line spaced-comment
 	//Example
 

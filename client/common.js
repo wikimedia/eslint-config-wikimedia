@@ -15,7 +15,9 @@ module.exports = defineConfig( {
 		'no-alert': 'error',
 		'no-console': 'error',
 		'no-implied-eval': 'error',
+		'unicorn/no-incorrect-query-selector': 'error',
 		'unicorn/no-invalid-remove-event-listener': 'error',
+		'unicorn/no-late-current-target-access': 'error',
 		'security/detect-non-literal-regexp': 'off',
 		'security/detect-unsafe-regex': 'off',
 		'security/detect-possible-timing-attacks': 'off'
