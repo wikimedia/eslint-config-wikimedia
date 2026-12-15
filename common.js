@@ -258,6 +258,9 @@ module.exports = defineConfig(
 			'wrap-iife': 'error',
 			yoda: [ 'error', 'never' ],
 			'security/detect-object-injection': 'off',
+			'unicorn/no-accessor-recursion': 'error',
+			'unicorn/no-array-fill-with-reference-type': 'error',
+			'unicorn/no-duplicate-set-values': 'error',
 			'unicorn/prefer-date-now': 'error',
 			'unicorn/prefer-string-slice': 'error',
 			'unicorn/throw-new-error': 'error'
