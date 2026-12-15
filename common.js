@@ -4,10 +4,9 @@ const { defineConfig } = require( 'eslint/config' );
 const security = require( 'eslint-plugin-security' );
 const unicorn = require( 'eslint-plugin-unicorn' ).default;
 
-// Load @eslint/js from the installed copy of ESLint, so that
-// "eslint:recommended" agrees with the ESLint version in use.
-// eslint-disable-next-line security/detect-non-literal-require
-const js = require( require.resolve( '@eslint/js', { paths: [ require.resolve( 'eslint' ) ] } ) );
+// ESLint 10 does not include @eslint/js. Version 9 gives the same "eslint:recommended"
+// as version 10, because the rules that version 10 adds are set below.
+const js = require( '@eslint/js' );
 
 module.exports = defineConfig(
 	{
