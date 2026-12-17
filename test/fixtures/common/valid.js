@@ -254,6 +254,9 @@
 	APP.example( 'banana' )
 		.done( function () { } );
 
+	// Valid: no-void
+	void upHere();
+
 	// Valid: dot-location
 	APP.example( 'banana' )
 		.done( function () {} )
