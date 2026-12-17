@@ -191,7 +191,7 @@ module.exports = defineConfig(
 			'no-useless-assignment': 'error',
 			'no-useless-call': 'error',
 			'no-useless-concat': 'error',
-			'no-void': 'error',
+			'no-void': [ 'error', { allowAsStatement: true } ],
 			'no-whitespace-before-property': 'error',
 			'no-with': 'error',
 			'object-curly-spacing': [ 'error', 'always' ],
