@@ -1,18 +1,21 @@
 'use strict';
 
-module.exports = {
-	extends: [
-		'plugin:@typescript-eslint/recommended'
-	],
-	plugins: [
-		'@typescript-eslint',
-		'@stylistic'
-	],
-	parser: '@typescript-eslint/parser',
-	parserOptions: {
-		sourceType: 'module',
-		ecmaFeatures: {
-			impliedStrict: true
+const { defineConfig } = require( 'eslint/config' );
+const typescriptEslint = require( '@typescript-eslint/eslint-plugin' );
+const stylistic = require( '@stylistic/eslint-plugin' );
+
+module.exports = defineConfig( {
+	name: 'wikimedia/typescript',
+	extends: [ typescriptEslint.configs[ 'flat/recommended' ] ],
+	plugins: {
+		'@stylistic': stylistic
+	},
+	languageOptions: {
+		parserOptions: {
+			sourceType: 'module',
+			ecmaFeatures: {
+				impliedStrict: true
+			}
 		}
 	},
 	rules: {
@@ -42,10 +45,6 @@ module.exports = {
 			before: false,
 			after: true,
 			overrides: {
-				arrow: {
-					before: true,
-					after: true
-				},
 				colon: {
 					before: false,
 					after: true
@@ -53,7 +52,10 @@ module.exports = {
 			}
 		} ],
 		'@typescript-eslint/unified-signatures': 'error',
+		// Also checks the arrows in function types
+		'arrow-spacing': 'off',
+		'@stylistic/arrow-spacing': 'error',
 		semi: 'off',
 		'@stylistic/semi': [ 'error', 'always' ]
 	}
-};
+} );

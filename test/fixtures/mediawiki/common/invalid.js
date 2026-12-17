@@ -25,15 +25,15 @@
 	// eslint-disable-next-line mediawiki/no-nodelist-unsupported-methods
 	document.querySelectorAll( '.foo' ).forEach();
 
-	// eslint-disable-next-line mediawiki/no-unlabeled-buttonwidget
+	// eslint-disable-next-line mediawiki/no-unlabeled-buttonwidget, no-useless-assignment
 	bar = new OO.ui.ButtonWidget( { icon: 'edit' } );
 
-	// eslint-disable-next-line compat/compat
+	// eslint-disable-next-line compat/compat, no-useless-assignment
 	bar = navigator.permissions.query();
 
 	// Standardised in ES2018 but not implemented by Apple until 2023 (Safari 16)
 	// https://phabricator.wikimedia.org/T395347#12037702
-	// eslint-disable-next-line compat/compat
+	// eslint-disable-next-line compat/compat, no-useless-assignment
 	bar = /(?<=a)b/;
 
 	// eslint-disable-next-line max-len

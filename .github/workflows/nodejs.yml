@@ -9,38 +9,21 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [20.x, 22.x, 24.x, 26.x]
+        node-version: [22.x, 24.x, 26.x]
+        eslint-version: [9, 10]
 
     steps:
     - uses: actions/checkout@v6
-    - name: Use Node.js ${{ matrix.node-version }}
+    - name: Use Node.js ${{ matrix.node-version }}, ESLint ${{ matrix.eslint-version }}
       uses: actions/setup-node@v6
       with:
         node-version: ${{ matrix.node-version }}
     - name: npm install, build, and test
       run: |
         npm ci
+        npm install --no-save eslint@${{ matrix.eslint-version }}
         npm run build --if-present
         npm test
       env:
         CI: true
 
-  eslint-9:
-
-    runs-on: ubuntu-latest
-
-    steps:
-    - uses: actions/checkout@v6
-    - name: Use Node.js 24.x
-      uses: actions/setup-node@v6
-      with:
-        node-version: 24.x
-    - name: npm install, and test flat configs with ESLint 9
-      # TODO: Run all tests with ESLint 9, once this repo's tests and lint config
-      # use flat config.
-      run: |
-        npm ci
-        npm install --no-save eslint@9
-        npx qunit test/test.js --filter "flat config"
-      env:
-        CI: true

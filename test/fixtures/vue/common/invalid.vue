@@ -19,7 +19,7 @@
 		<foo-component v-html="foo" />
 		<!-- eslint-disable-next-line vue/no-static-inline-styles -->
 		<span style="color: red">Red</span>
-		<!-- eslint-disable-next-line vue/no-unused-refs, vue/v-on-function-call -->
+		<!-- eslint-disable-next-line vue/no-unused-refs -->
 		<a ref="link" @click="foo()">Click me</a>
 		<!-- eslint-disable-next-line vue/no-multiple-objects-in-class -->
 		<a :class="[ { foo: 'bar' }, { baz: 'quux' } ]" />
@@ -50,14 +50,14 @@
 <style>
 </style>
 
-<!-- eslint-disable-next-line vue/component-tags-order -->
+<!-- eslint-disable-next-line vue/block-order -->
 <script>
 // @vue/component
 module.exports = {
 	// eslint-disable-next-line vue/no-reserved-component-names, vue/component-definition-name-casing, vue/multi-word-component-names
 	name: 'div',
+	// eslint-disable-next-line vue/no-deprecated-model-definition
 	model: {
-		// eslint-disable-next-line vue/no-invalid-model-keys
 		foo: 'bar'
 	},
 	props: {

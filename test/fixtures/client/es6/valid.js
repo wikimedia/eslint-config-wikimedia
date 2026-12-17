@@ -1,5 +1,5 @@
 ( function () {
-	let node;
+	const node = document.body;
 
 	document.appendChild( node.parentElement );
 
